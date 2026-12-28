@@ -90,6 +90,19 @@ class OutcomeRepositoryIntegrationTest {
     }
 
     @Test
+    void getValueStatsWithoutOutcomes() {
+        final AccountBean emptyAccount = new AccountBean();
+        emptyAccount.setCharacterId(999999);
+
+        final net.troja.eve.pve.db.stats.ValuesStatBean result =
+                classToTest.getValueStats(emptyAccount, LocalDateTime.now(UTC).minusDays(30));
+
+        assertThat(result).isNotNull();
+        assertThat(result.getReward()).isZero();
+        assertThat(result.getBounty()).isZero();
+        assertThat(result.getLoot()).isZero();
+    }
+    @Test
     void getSiteCountStats() {
         List<SiteCountStatBean> siteCountStats = classToTest.getSiteCountStats(accountBean, PageRequest.of(0, 16));
 
