@@ -8,10 +8,10 @@ public class ValuesStatBean {
     private long bounty;
     private long loot;
 
-    public ValuesStatBean(final long reward, final long bounty, final long loot) {
+    public ValuesStatBean(final Long reward, final Long bounty, final Long loot) {
         super();
-        this.reward = reward;
-        this.bounty = bounty;
-        this.loot = loot;
+        this.reward = reward == null ? 0 : reward;
+        this.bounty = bounty == null ? 0 : bounty;
+        this.loot = loot == null ? 0 : loot;
     }
 }
